@@ -48,10 +48,10 @@ public abstract class SpfxCliSettingsBase
 
     private static readonly Regex RepoUrl = new(
         @"^https://(?<host>[^/\s]+)/(?<owner>[^/\s]+)/(?<repo>[^/\s]+?)(?:\.git)?(?:/tree/(?<ref>[^/\s]+))?/?$",
-        RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture);
+        RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture, TimeSpan.FromSeconds(1));
 
-    private static readonly Regex CommitSha = new("^[0-9a-fA-F]{40}$", RegexOptions.CultureInvariant);
-    private static readonly Regex BranchName = new(@"^[A-Za-z0-9._\-/]+$", RegexOptions.CultureInvariant);
+    private static readonly Regex CommitSha = new("^[0-9a-fA-F]{40}$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
+    private static readonly Regex BranchName = new(@"^[A-Za-z0-9._\-/]+$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     /// <summary>Working directory for the process.</summary>
     public string? WorkingDirectory { get; set; }
@@ -264,7 +264,7 @@ public abstract class SpfxCliSettingsBase
 /// <summary>Settings for <c>spfx create</c>: scaffold a new solution, or add a component to an existing one.</summary>
 public sealed class SpfxCreateSettings : SpfxCliSettingsBase
 {
-    private static readonly Regex SolutionNamePattern = new("^[a-zA-Z0-9][a-zA-Z0-9-_]*$", RegexOptions.CultureInvariant);
+    private static readonly Regex SolutionNamePattern = new("^[a-zA-Z0-9][a-zA-Z0-9-_]*$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));
 
     /// <inheritdoc />
     protected override string Command => "create";
