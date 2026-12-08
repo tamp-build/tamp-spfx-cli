@@ -15,7 +15,7 @@
 dotnet add package Tamp.SpfxCli
 ```
 
-Multi-targets net8 / net9 / net10. Verified against `@microsoft/spfx-cli` **0.1.0-pre.3**, the current pre-release. The CLI is pre-1.0 and changing quickly, so this package tracks it.
+Targets net10.0 and net11.0. Verified against `@microsoft/spfx-cli` **0.1.0-pre.3**, the current pre-release. The CLI is pre-1.0 and changing quickly, so this package tracks it.
 
 This package only *creates* solutions. Building, testing, packaging and gating the `.sppkg` is [`Tamp.Spfx`](https://github.com/tamp-build/tamp-spfx)'s job; the two are deliberately separate.
 
